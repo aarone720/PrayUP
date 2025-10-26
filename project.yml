@@ -1,0 +1,116 @@
+name: PrayUP
+options:
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  defaultConfig: Debug
+  defaultSourceDirectoryType: syncedFolder
+
+configs:
+  Debug: debug
+  Release: release
+
+packages:
+  Pow:
+    url: https://github.com/EmergeTools/Pow
+    from: 1.0.0
+  FirebaseAnalytics:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    from: 10.0.0
+  FirebaseAuth:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    from: 10.0.0
+  FirebaseFirestore:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    from: 10.0.0
+
+schemes:
+  PrayUP:
+    build:
+      targets:
+        PrayUP: all
+    run:
+      config: Debug
+      debugEnabled: false
+      gpuFrameCaptureMode: disabled
+      gpuValidationMode: disabled
+    profile:
+      config: Debug
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  PrayUP:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: PrayUP
+        excludes:
+          - "**/*.xcodeproj"
+          - "**/*.xcworkspace"
+          - ".build"
+          - ".swiftpm"
+          - "*.playground"
+    dependencies:
+      - package: Pow
+      - package: FirebaseAnalytics
+      - package: FirebaseAuth
+      - package: FirebaseFirestore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "1.0.0"
+        ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: YES
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.1.3"
+        IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+        DEVELOPMENT_TEAM: WBY4S2TLK6
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        PRODUCT_BUNDLE_IDENTIFIER: com.supervibes.PrayUP
+        PRODUCT_NAME: PrayUP
+        INFOPLIST_KEY_CFBundleDisplayName: PrayUP
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+
+  PrayUPTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: PrayUPTests
+        optional: true
+    dependencies:
+      - target: PrayUP
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.1.3"
+        PRODUCT_BUNDLE_IDENTIFIER: com.supervibes.PrayUP.tests
+        DEVELOPMENT_TEAM: WBY4S2TLK6
+        CODE_SIGN_STYLE: Automatic
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/PrayUP.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PrayUP
+
+  PrayUPUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: PrayUPUITests
+        optional: true
+    dependencies:
+      - target: PrayUP
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.1.3"
+        PRODUCT_BUNDLE_IDENTIFIER: com.supervibes.PrayUP.uitests
+        TEST_TARGET_NAME: PrayUP
+        DEVELOPMENT_TEAM: WBY4S2TLK6
+        CODE_SIGN_STYLE: Automatic

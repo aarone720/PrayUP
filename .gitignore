@@ -1,0 +1,68 @@
+# Xcode
+.DS_Store
+**/*.pbxproj
+**/*.xcodeproj/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/xcshareddata/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+*.xcworkspace/
+Package.resolved
+.swiftpm/config/
+
+# Pods
+Pods/
+Podfile.lock
+
+# CocoaPods
+*.podspec.json
+*.podspec
+
+# Carthage
+Carthage/
+Checkouts/
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Code Injection
+iOSInjectionProject/
+
+# Misc
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+
+# Firebase
+GoogleService-Info.plist
+google-services.json
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swiftpm
+
+# Testing
+*.xctest
+XCTestDynamicOverlay/
